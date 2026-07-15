@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@import "tailwindcss";
+
+:root {
+  --background: #0F0F10;
+  --foreground: #F5F3EF;
+
+  --primary: #7A1E3A;
+  --accent: #C4455A;
+
+  --secondary: #1A1A1D;
+  --muted: #B8B5B0;
+  --warm: #E8DCCB;
+}
+
+@theme {
+  --color-background: #0F0F10;
+  --color-foreground: #F5F3EF;
+
+  --color-primary: #7A1E3A;
+  --color-accent: #C4455A;
+
+  --color-secondary: #1A1A1D;
+  --color-muted: #B8B5B0;
+  --color-warm: #E8DCCB;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--background);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}

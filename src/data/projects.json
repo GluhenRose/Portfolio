@@ -1,0 +1,63 @@
+[
+  {
+    "title": "Kasa",
+    "description": "Application web de location immobilière avec React.",
+    "type": "React / Front-End",
+    "image": "/projects/kasa.png",
+    "gallery": [
+      "/projects/kasa.png"
+    ],
+    "github": "https://github.com/GluhenRose/Projet7",
+    "stack": [
+      "React",
+      "React Router",
+      "Sass"
+    ],
+    "context": "Projet de création d'une plateforme de location immobilière permettant aux utilisateurs de consulter des logements grâce à une interface moderne et responsive.",
+    "objectives": "Créer une application React complète avec une architecture de composants réutilisables et une navigation fluide.",
+    "skills": "Création de composants React, gestion du routage, intégration responsive et organisation d'un projet Front-End.",
+    "results": "Application fonctionnelle reproduisant une expérience utilisateur proche d'une plateforme professionnelle.",
+    "improvements": "Ajout possible d'un système d'authentification et d'une gestion avancée des annonces."
+  },
+  {
+    "title": "Nina Carducci",
+    "description": "Optimisation SEO et performance d’un site de photographe.",
+    "type": "SEO / Optimisation",
+    "image": "/projects/nina-carducci.png",
+    "gallery": [
+      "/projects/nina-carducci.png"
+    ],
+    "github": "https://github.com/GluhenRose/Projet-8",
+    "stack": [
+      "SEO",
+      "Lighthouse",
+      "Performance",
+      "Accessibilité"
+    ],
+    "context": "Projet d'amélioration d'un site existant afin d'augmenter sa visibilité et ses performances.",
+    "objectives": "Optimiser le référencement naturel, améliorer les performances et respecter les bonnes pratiques d'accessibilité.",
+    "skills": "Analyse Lighthouse, optimisation des performances, SEO technique et amélioration de l'expérience utilisateur.",
+    "results": "Amélioration des scores de performance et meilleure structure SEO du site.",
+    "improvements": "Mise en place possible d'un suivi analytique plus avancé."
+  },
+  {
+    "title": "Sophia Bluel",
+    "description": "Création d’une page web dynamique avec JavaScript.",
+    "type": "JS Vanilla",
+    "image": "/projects/sophia-bluel.png",
+    "gallery": [
+      "/projects/sophia-bluel.png"
+    ],
+    "github": "https://github.com/GluhenRose/Projet6",
+    "stack": [
+      "JavaScript",
+      "DOM",
+      "API"
+    ],
+    "context": "Projet de création d'une interface dynamique permettant de gérer des contenus via une API.",
+    "objectives": "Développer une interface interactive et connecter l'application à des données externes.",
+    "skills": "Manipulation du DOM, appels API, logique JavaScript et gestion des interactions utilisateur.",
+    "results": "Interface dynamique fonctionnelle avec récupération et affichage de données.",
+    "improvements": "Amélioration possible de l'interface d'administration et ajout de nouvelles fonctionnalités."
+  }
+]
