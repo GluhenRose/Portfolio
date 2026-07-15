@@ -3,9 +3,11 @@
     "title": "Kasa",
     "description": "Application web de location immobilière avec React.",
     "type": "React / Front-End",
-    "image": "/projects/kasa.png",
+    "image": "/projects/kasa-home.png",
     "gallery": [
-      "/projects/kasa.png"
+      "/projects/kasa-home.png",
+      "/projects/kasa-about.png",
+      "/projects/kasa-logement.png"
     ],
     "github": "https://github.com/GluhenRose/Projet7",
     "stack": [
@@ -23,9 +25,12 @@
     "title": "Nina Carducci",
     "description": "Optimisation SEO et performance d’un site de photographe.",
     "type": "SEO / Optimisation",
-    "image": "/projects/nina-carducci.png",
+    "image": "/projects/nina-home.png",
     "gallery": [
-      "/projects/nina-carducci.png"
+      "/projects/nina-home.png",
+      "/projects/nina-portfolio.png",
+      "/projects/nina-services.png",
+      "/projects/nina-contact.png"
     ],
     "github": "https://github.com/GluhenRose/Projet-8",
     "stack": [
@@ -44,9 +49,11 @@
     "title": "Sophia Bluel",
     "description": "Création d’une page web dynamique avec JavaScript.",
     "type": "JS Vanilla",
-    "image": "/projects/sophia-bluel.png",
+    "image": "/projects/sophia-home.png",
     "gallery": [
-      "/projects/sophia-bluel.png"
+      "/projects/sophia-home.png",
+      "/projects/sophia-modal.png",
+      "/projects/sophia-login.png"
     ],
     "github": "https://github.com/GluhenRose/Projet6",
     "stack": [
