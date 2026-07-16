@@ -1,5 +1,6 @@
-import { useEffect } from "react"
+import { useCallback, useEffect, useState } from "react"
 import type { Project } from "../../types/project"
+import { Button } from "./button"
 
 type ProjectModalProps = {
   project: Project
@@ -11,19 +12,50 @@ export default function ProjectModal({
   onClose,
 }: ProjectModalProps) {
 
+  const [currentImage, setCurrentImage] = useState(0)
+
+
+  const nextImage = useCallback(() => {
+    setCurrentImage((prev) =>
+      prev === project.gallery.length - 1 ? 0 : prev + 1
+    )
+  }, [project.gallery.length])
+
+
+  const previousImage = useCallback(() => {
+    setCurrentImage((prev) =>
+      prev === 0 ? project.gallery.length - 1 : prev - 1
+    )
+  }, [project.gallery.length])
+
+
   useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+
       if (event.key === "Escape") {
         onClose()
       }
+
+      if (event.key === "ArrowRight") {
+        nextImage()
+      }
+
+      if (event.key === "ArrowLeft") {
+        previousImage()
+      }
+
     }
 
-    window.addEventListener("keydown", handleEscape)
+
+    window.addEventListener("keydown", handleKeyDown)
 
     return () => {
-      window.removeEventListener("keydown", handleEscape)
+      window.removeEventListener("keydown", handleKeyDown)
     }
-  }, [onClose])
+
+  }, [onClose, nextImage, previousImage])
+
 
 
   return (
@@ -41,155 +73,202 @@ export default function ProjectModal({
       onClick={onClose}
     >
 
+
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="project-title"
         className="
+          w-full
           max-w-3xl
-          max-h-[90vh]
+          max-h-[85vh]
           overflow-y-auto
           rounded-xl
-          border
-          border-primary
           bg-secondary
-          p-8
+          p-6
         "
         onClick={(e) => e.stopPropagation()}
       >
 
-        <button
-          onClick={onClose}
-          aria-label="Fermer la fenêtre du projet"
-          className="
-            mb-6
-            text-muted
-            hover:text-foreground
-          "
-        >
-          ✕ Fermer
-        </button>
+
+        <div className="flex justify-between mb-6">
+
+          <h2 className="text-3xl font-bold text-warm">
+            {project.title}
+          </h2>
 
 
-        <h2
-          id="project-title"
-          className="text-3xl font-bold text-warm mb-2"
-        >
-          {project.title}
-        </h2>
+          <button
+            onClick={onClose}
+            className="text-muted hover:text-foreground"
+            aria-label="Fermer"
+          >
+            ✕
+          </button>
+
+        </div>
 
 
-        <p className="text-muted mb-4">
-          {project.description}
-        </p>
+
+        <div className="relative mb-6">
 
 
-        <p className="text-sm text-warm mb-6">
-          {project.type}
-        </p>
+          <div
+            className="
+              h-[350px]
+              flex
+              items-center
+              justify-center
+            "
+          >
 
-
-        <div className="space-y-4 mb-6">
-
-          {project.gallery.map((image) => (
             <img
-              key={image}
-              src={image}
-              alt={`Capture du projet ${project.title}`}
+              src={project.gallery[currentImage]}
+              alt={`Capture ${currentImage + 1} du projet ${project.title}`}
+              onClick={nextImage}
               className="
-                w-full
-                rounded-lg
+                max-h-full
+                max-w-full
+                rounded-xl
+                object-contain
+                cursor-pointer
               "
             />
-          ))}
+
+          </div>
+
+
+
+          {project.gallery.length > 1 && (
+
+            <>
+
+              <Button
+                size="icon"
+                onClick={previousImage}
+                className="
+                  absolute
+                  left-3
+                  top-1/2
+                  -translate-y-1/2
+                  rounded-full
+                "
+                aria-label="Image précédente"
+              >
+                ←
+              </Button>
+
+
+              <Button
+                size="icon"
+                onClick={nextImage}
+                className="
+                  absolute
+                  right-3
+                  top-1/2
+                  -translate-y-1/2
+                  rounded-full
+                "
+                aria-label="Image suivante"
+              >
+                →
+              </Button>
+
+
+            </>
+
+          )}
 
         </div>
 
 
-        <div className="space-y-5 text-foreground">
+
+        {project.gallery.length > 1 && (
+
+          <div className="flex justify-center gap-2 mb-8">
+
+            {project.gallery.map((_, index) => (
+
+              <button
+                key={index}
+                onClick={() => setCurrentImage(index)}
+                className={`
+                  w-2
+                  h-2
+                  rounded-full
+                  ${
+                    currentImage === index
+                      ? "bg-primary"
+                      : "bg-muted"
+                  }
+                `}
+                aria-label={`Afficher image ${index + 1}`}
+              />
+
+            ))}
+
+          </div>
+
+        )}
+
+
+
+        <div className="space-y-6">
 
           <div>
-            <h3 className="font-semibold text-warm">
+            <h3 className="text-xl font-semibold text-warm">
               Contexte
             </h3>
-            <p>{project.context}</p>
+
+            <p className="text-muted">
+              {project.context}
+            </p>
           </div>
 
 
           <div>
-            <h3 className="font-semibold text-warm">
+            <h3 className="text-xl font-semibold text-warm">
               Objectifs
             </h3>
-            <p>{project.objectives}</p>
+
+            <p className="text-muted">
+              {project.objectives}
+            </p>
           </div>
 
 
           <div>
-            <h3 className="font-semibold text-warm">
+            <h3 className="text-xl font-semibold text-warm">
               Compétences développées
             </h3>
-            <p>{project.skills}</p>
+
+            <p className="text-muted">
+              {project.skills}
+            </p>
           </div>
 
 
           <div>
-            <h3 className="font-semibold text-warm">
+            <h3 className="text-xl font-semibold text-warm">
               Résultats
             </h3>
-            <p>{project.results}</p>
+
+            <p className="text-muted">
+              {project.results}
+            </p>
           </div>
 
 
           <div>
-            <h3 className="font-semibold text-warm">
+            <h3 className="text-xl font-semibold text-warm">
               Perspectives d'amélioration
             </h3>
-            <p>{project.improvements}</p>
+
+            <p className="text-muted">
+              {project.improvements}
+            </p>
           </div>
-
         </div>
-
-
-        <div className="flex flex-wrap gap-2 mt-6">
-
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="
-                rounded-full
-                bg-primary/20
-                px-3
-                py-1
-                text-sm
-              "
-            >
-              {tech}
-            </span>
-          ))}
-
-        </div>
-
-
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="
-            inline-block
-            mt-8
-            rounded-full
-            bg-primary
-            px-5
-            py-2
-            hover:bg-accent
-          "
-        >
-          Voir le GitHub
-        </a>
-
-
       </div>
-
     </div>
   )
 }

@@ -3,6 +3,7 @@
     "title": "Kasa",
     "description": "Application web de location immobilière avec React.",
     "type": "React / Front-End",
+    "background": "/projects/kasa-bg.png",
     "image": "/projects/kasa-home.png",
     "gallery": [
       "/projects/kasa-home.png",
@@ -25,6 +26,7 @@
     "title": "Nina Carducci",
     "description": "Optimisation SEO et performance d’un site de photographe.",
     "type": "SEO / Optimisation",
+    "background": "/projects/nina-bg.png",
     "image": "/projects/nina-home.png",
     "gallery": [
       "/projects/nina-home.png",
@@ -49,6 +51,7 @@
     "title": "Sophia Bluel",
     "description": "Création d’une page web dynamique avec JavaScript.",
     "type": "JS Vanilla",
+    "background": "/projects/sophia-bg.png",
     "image": "/projects/sophia-home.png",
     "gallery": [
       "/projects/sophia-home.png",
