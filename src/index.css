@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-@import "tailwindcss";
 
 :root {
   --background: #0F0F10;
@@ -14,6 +13,7 @@
   --warm: #E8DCCB;
 }
 
+
 @theme {
   --color-background: #0F0F10;
   --color-foreground: #F5F3EF;
@@ -24,7 +24,21 @@
   --color-secondary: #1A1A1D;
   --color-muted: #B8B5B0;
   --color-warm: #E8DCCB;
+
+
+  --animate-slide: slide 4s linear infinite;
+
+  @keyframes slide {
+    0% {
+      transform: translateX(-150%);
+    }
+
+    100% {
+      transform: translateX(500%);
+    }
+  }
 }
+
 
 html,
 body,
@@ -33,6 +47,7 @@ body,
   background-color: var(--background);
   font-family: Inter, system-ui, sans-serif;
 }
+
 
 html {
   scroll-behavior: smooth;

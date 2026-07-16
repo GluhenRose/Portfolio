@@ -68,7 +68,8 @@ export default function ProjectModal({
         items-center
         justify-center
         bg-black/70
-        px-4
+        p-4
+        backdrop-blur-sm
       "
       onClick={onClose}
     >
@@ -80,26 +81,52 @@ export default function ProjectModal({
         className="
           w-full
           max-w-3xl
-          max-h-[85vh]
+          max-h-[90vh]
           overflow-y-auto
-          rounded-xl
+          rounded-3xl
+          border
+          border-white/10
           bg-secondary
-          p-6
+          p-4
+          shadow-2xl
+          sm:p-6
         "
         onClick={(e) => e.stopPropagation()}
       >
 
 
-        <div className="flex justify-between mb-6">
+        <div
+          className="
+            mb-6
+            flex
+            items-start
+            justify-between
+            gap-4
+          "
+        >
 
-          <h2 className="text-3xl font-bold text-warm">
+          <h2
+            className="
+              text-2xl
+              font-bold
+              text-warm
+              sm:text-3xl
+            "
+          >
             {project.title}
           </h2>
 
 
           <button
             onClick={onClose}
-            className="text-muted hover:text-foreground"
+            className="
+              rounded-full
+              p-2
+              text-muted
+              transition
+              hover:bg-white/10
+              hover:text-foreground
+            "
             aria-label="Fermer"
           >
             ✕
@@ -114,10 +141,11 @@ export default function ProjectModal({
 
           <div
             className="
-              h-[350px]
               flex
+              h-[250px]
               items-center
               justify-center
+              sm:h-[350px]
             "
           >
 
@@ -128,9 +156,9 @@ export default function ProjectModal({
               className="
                 max-h-full
                 max-w-full
+                cursor-pointer
                 rounded-xl
                 object-contain
-                cursor-pointer
               "
             />
 
@@ -147,10 +175,11 @@ export default function ProjectModal({
                 onClick={previousImage}
                 className="
                   absolute
-                  left-3
+                  left-2
                   top-1/2
                   -translate-y-1/2
                   rounded-full
+                  sm:left-3
                 "
                 aria-label="Image précédente"
               >
@@ -163,10 +192,11 @@ export default function ProjectModal({
                 onClick={nextImage}
                 className="
                   absolute
-                  right-3
+                  right-2
                   top-1/2
                   -translate-y-1/2
                   rounded-full
+                  sm:right-3
                 "
                 aria-label="Image suivante"
               >
@@ -184,7 +214,14 @@ export default function ProjectModal({
 
         {project.gallery.length > 1 && (
 
-          <div className="flex justify-center gap-2 mb-8">
+          <div
+            className="
+              mb-8
+              flex
+              justify-center
+              gap-2
+            "
+          >
 
             {project.gallery.map((_, index) => (
 
@@ -192,9 +229,10 @@ export default function ProjectModal({
                 key={index}
                 onClick={() => setCurrentImage(index)}
                 className={`
-                  w-2
                   h-2
+                  w-2
                   rounded-full
+                  transition
                   ${
                     currentImage === index
                       ? "bg-primary"
@@ -267,8 +305,11 @@ export default function ProjectModal({
               {project.improvements}
             </p>
           </div>
+
         </div>
+
       </div>
+
     </div>
   )
 }

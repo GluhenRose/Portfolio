@@ -7,15 +7,15 @@ export default function Hero() {
       id="home"
       className="
         relative
-        min-h-[90vh]
+        min-h-[85vh]
         flex
         items-center
         overflow-hidden
         bg-background
+        pt-20
       "
     >
 
-      {/* Glow background */}
       <div
         className="
           absolute
@@ -39,16 +39,18 @@ export default function Hero() {
             flex-col
             items-center
             justify-between
-            gap-16
+            gap-12
             lg:flex-row
+            lg:gap-16
           "
         >
 
 
-          {/* Texte */}
           <div
             className="
               max-w-2xl
+              text-center
+              lg:text-left
             "
           >
 
@@ -73,10 +75,11 @@ export default function Hero() {
             <h1
               className="
                 mt-6
-                text-6xl
+                text-5xl
                 font-extrabold
                 tracking-tight
                 text-foreground
+                sm:text-6xl
                 lg:text-7xl
               "
             >
@@ -91,9 +94,10 @@ export default function Hero() {
                 from-primary
                 to-accent
                 bg-clip-text
-                text-4xl
+                text-3xl
                 font-bold
                 text-transparent
+                sm:text-4xl
               "
             >
               Développeuse Front-End
@@ -104,9 +108,10 @@ export default function Hero() {
               className="
                 mt-6
                 max-w-xl
-                text-lg
+                text-base
                 leading-relaxed
                 text-muted
+                sm:text-lg
               "
             >
               Je crée des interfaces modernes, accessibles et élégantes
@@ -118,14 +123,19 @@ export default function Hero() {
               className="
                 mt-8
                 flex
-                flex-wrap
+                flex-col
                 gap-4
+                sm:flex-row
+                sm:justify-center
+                lg:justify-start
               "
             >
 
               <a href="#projects">
+
                 <Button
                   className="
+                    w-full
                     rounded-full
                     bg-primary
                     px-6
@@ -133,10 +143,12 @@ export default function Hero() {
                     text-base
                     font-semibold
                     hover:bg-accent
+                    sm:w-auto
                   "
                 >
                   Découvrir mes projets →
                 </Button>
+
               </a>
 
 
@@ -145,6 +157,7 @@ export default function Hero() {
                 <Button
                   variant="outline"
                   className="
+                    w-full
                     rounded-full
                     border-primary/50
                     px-6
@@ -152,6 +165,7 @@ export default function Hero() {
                     text-base
                     text-foreground
                     hover:bg-primary/10
+                    sm:w-auto
                   "
                 >
                   Me contacter
@@ -166,7 +180,6 @@ export default function Hero() {
 
 
 
-          {/* Carte compétences */}
           <div
             className="
               relative

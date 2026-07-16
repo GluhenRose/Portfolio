@@ -4,56 +4,164 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-16 bg-secondary text-foreground"
+      className="
+        py-24
+        bg-background
+        text-foreground
+      "
     >
 
       <Container>
 
-        <h2 className="text-4xl font-bold mb-8 text-warm">
-          Contact
-        </h2>
+        <div
+          className="
+            relative
+            overflow-hidden
+            rounded-3xl
+            border
+            border-white/10
+            bg-secondary/40
+            p-8
+            backdrop-blur-md
+            shadow-xl
+          "
+        >
+
+          <div
+            className="
+              absolute
+              -right-20
+              -top-20
+              h-64
+              w-64
+              rounded-full
+              bg-accent/20
+              blur-3xl
+            "
+          />
 
 
-        <div>
+          <div
+            className="
+              relative
+              max-w-2xl
+            "
+          >
 
-          <p className="text-muted mb-6 leading-relaxed">
-            Vous pouvez me contacter pour un projet, une opportunité ou simplement échanger.
-          </p>
-
-
-          <div className="flex flex-col gap-3">
-
-            <a
-              href="mailto:jacques.lautric.sarah@gmail.com"
-              aria-label="Envoyer un email à Sarah Jacques"
+            <h2
               className="
-                text-foreground
-                transition
-                hover:text-accent
+                text-4xl
+                font-bold
+                text-warm
               "
             >
-              📧 jacques.lautric.sarah@gmail.com
-            </a>
+              Contact
+            </h2>
 
 
-            <a
-              href="https://github.com/GluhenRose"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Voir le profil GitHub de Sarah Jacques"
+            <p
               className="
-                text-foreground
-                transition
-                hover:text-accent
+                mt-6
+                text-lg
+                leading-relaxed
+                text-muted
               "
             >
-              💻 GitHub
-            </a>
+              Vous souhaitez échanger autour d’un projet, d’une opportunité
+              ou simplement discuter développement web ?
+              Je serais ravie de découvrir votre idée.
+            </p>
+
+
+
+            <div
+              className="
+                mt-8
+                flex
+                flex-col
+                gap-4
+                sm:flex-row
+              "
+            >
+
+              <a
+                href="mailto:jacques.lautric.sarah@gmail.com"
+                aria-label="Envoyer un email à Sarah Jacques"
+                className="
+                  inline-flex
+                  items-center
+                  justify-center
+                  rounded-full
+                  bg-primary
+                  px-6
+                  py-3
+                  font-medium
+                  transition
+                  hover:bg-accent
+                "
+              >
+                Envoyer un email
+              </a>
+
+
+
+              <a
+                href="https://github.com/GluhenRose"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Voir le profil GitHub de Sarah Jacques"
+                className="
+                  inline-flex
+                  items-center
+                  justify-center
+                  rounded-full
+                  border
+                  border-white/10
+                  bg-white/5
+                  px-6
+                  py-3
+                  text-muted
+                  transition
+                  hover:bg-white/10
+                  hover:text-foreground
+                "
+              >
+                Voir mon GitHub
+              </a>
+
+            </div>
+
+
+
+            <div
+              className="
+                mt-10
+                h-px
+                w-full
+                bg-gradient-to-r
+                from-transparent
+                via-primary
+                to-transparent
+              "
+            />
+
+
+            <p
+              className="
+                mt-6
+                text-sm
+                text-muted
+              "
+            >
+              Basée en France · Disponible pour des projets Front-End
+            </p>
 
 
           </div>
 
+
         </div>
+
 
       </Container>
 

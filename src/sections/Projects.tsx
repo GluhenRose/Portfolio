@@ -11,12 +11,26 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="py-24 bg-background text-foreground"
+      className="
+        py-16
+        sm:py-24
+        bg-background
+        text-foreground
+      "
     >
 
       <Container>
 
-        <h2 className="text-4xl font-bold mb-12 text-warm">
+        <h2
+          className="
+            mb-10
+            text-3xl
+            font-bold
+            text-warm
+            sm:mb-12
+            sm:text-4xl
+          "
+        >
           Projets
         </h2>
 
@@ -25,9 +39,9 @@ export default function Projects() {
           className="
             grid
             grid-cols-1
+            gap-8
             md:grid-cols-2
             lg:grid-cols-3
-            gap-8
           "
         >
 
@@ -63,7 +77,6 @@ export default function Projects() {
             >
 
 
-              {/* Image de fond */}
               <img
                 src={project.background}
                 alt={`Fond du projet ${project.title}`}
@@ -81,7 +94,6 @@ export default function Projects() {
               />
 
 
-              {/* Overlay */}
               <div
                 className="
                   absolute
@@ -94,21 +106,25 @@ export default function Projects() {
               />
 
 
-              {/* Contenu */}
+
               <div
                 className="
                   absolute
-                  bottom-5
-                  left-5
-                  right-5
+                  bottom-4
+                  left-4
+                  right-4
                   z-10
                   rounded-2xl
                   border
                   border-white/10
                   bg-black/30
-                  p-5
+                  p-4
                   text-white
                   backdrop-blur-md
+                  sm:bottom-5
+                  sm:left-5
+                  sm:right-5
+                  sm:p-5
                 "
               >
 
@@ -116,9 +132,10 @@ export default function Projects() {
                 <h3
                   className="
                     mb-3
-                    text-3xl
+                    text-2xl
                     font-extrabold
                     tracking-tight
+                    sm:text-3xl
                   "
                 >
                   {project.title}
@@ -146,7 +163,7 @@ export default function Projects() {
 
                 <p
                   className="
-                    mb-5
+                    mb-4
                     line-clamp-3
                     text-sm
                     leading-relaxed
@@ -159,7 +176,7 @@ export default function Projects() {
 
                 <div
                   className="
-                    mb-5
+                    mb-4
                     flex
                     flex-wrap
                     gap-2
@@ -190,11 +207,13 @@ export default function Projects() {
                 </div>
 
 
+
                 <div
                   className="
                     flex
-                    flex-wrap
+                    flex-col
                     gap-3
+                    sm:flex-row
                   "
                 >
 
@@ -206,6 +225,7 @@ export default function Projects() {
                     className="
                       inline-flex
                       items-center
+                      justify-center
                       rounded-full
                       bg-primary
                       px-5
@@ -230,6 +250,7 @@ export default function Projects() {
                     className="
                       inline-flex
                       items-center
+                      justify-center
                       rounded-full
                       border
                       border-white/30
@@ -256,7 +277,6 @@ export default function Projects() {
             </div>
 
           ))}
-
 
         </div>
 
