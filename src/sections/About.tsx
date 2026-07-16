@@ -21,10 +21,12 @@ export default function About() {
     <section
       id="about"
       className="
-        pt-20
-        pb-16
         bg-background
+        pb-16
+        pt-16
         text-foreground
+        sm:pt-20
+        sm:pb-20
       "
     >
 
@@ -34,9 +36,9 @@ export default function About() {
           className="
             grid
             grid-cols-1
-            lg:grid-cols-3
-            gap-10
             items-start
+            gap-10
+            lg:grid-cols-3
           "
         >
 
@@ -48,9 +50,10 @@ export default function About() {
 
             <h2
               className="
-                text-4xl
+                text-3xl
                 font-bold
                 text-warm
+                sm:text-4xl
               "
             >
               À propos
@@ -59,16 +62,19 @@ export default function About() {
 
             <div
               className="
-                mt-8
-                space-y-6
+                mt-6
+                space-y-5
+                sm:mt-8
+                sm:space-y-6
               "
             >
 
               <p
                 className="
-                  text-lg
+                  text-base
                   leading-relaxed
                   text-muted
+                  sm:text-lg
                 "
               >
                 Après une reconversion dans le développement web, j’ai découvert
@@ -81,9 +87,10 @@ export default function About() {
 
               <p
                 className="
-                  text-lg
+                  text-base
                   leading-relaxed
                   text-muted
+                  sm:text-lg
                 "
               >
                 Curieuse et persévérante, j’aime explorer de nouvelles façons
@@ -96,9 +103,10 @@ export default function About() {
 
               <p
                 className="
-                  text-lg
+                  text-base
                   leading-relaxed
                   text-muted
+                  sm:text-lg
                 "
               >
                 Aujourd’hui, je développe principalement avec React et
@@ -109,14 +117,17 @@ export default function About() {
             </div>
 
 
+
             <div
               className="
                 relative
-                mt-10
-                h-20
+                mt-8
+                h-16
                 w-full
                 max-w-2xl
                 overflow-hidden
+                sm:mt-10
+                sm:h-20
               "
             >
 
@@ -204,15 +215,17 @@ export default function About() {
 
 
 
+
           <div
             className="
               rounded-3xl
               border
               border-white/10
               bg-secondary/40
-              p-6
+              p-5
               backdrop-blur-md
               shadow-xl
+              sm:p-6
             "
           >
 
@@ -231,18 +244,22 @@ export default function About() {
             <h3
               className="
                 mt-3
-                text-2xl
+                text-xl
                 font-bold
+                sm:text-2xl
               "
             >
               Développer avec intention
             </h3>
 
 
+
             <div
               className="
-                mt-8
-                space-y-5
+                mt-6
+                space-y-4
+                sm:mt-8
+                sm:space-y-5
               "
             >
 

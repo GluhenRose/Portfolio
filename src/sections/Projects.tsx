@@ -1,38 +1,35 @@
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import type { Project } from "../types/project"
 
 import projects from "../data/projects.json"
 import Container from "../components/ui/Container"
-import ProjectModal from "../components/ui/ProjectModal"
+
+const ProjectModal = lazy(
+  () => import("../components/ui/ProjectModal")
+)
+
 
 export default function Projects() {
+
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+
 
   return (
     <section
       id="projects"
       className="
-        py-16
-        sm:py-24
         bg-background
+        py-24
         text-foreground
       "
     >
 
       <Container>
 
-        <h2
-          className="
-            mb-10
-            text-3xl
-            font-bold
-            text-warm
-            sm:mb-12
-            sm:text-4xl
-          "
-        >
+        <h2 className="mb-12 text-4xl font-bold text-warm">
           Projets
         </h2>
+
 
 
         <div
@@ -80,6 +77,10 @@ export default function Projects() {
               <img
                 src={project.background}
                 alt={`Fond du projet ${project.title}`}
+                loading="lazy"
+                decoding="async"
+                width="461"
+                height="851"
                 className="
                   absolute
                   inset-0
@@ -106,38 +107,24 @@ export default function Projects() {
               />
 
 
-
               <div
                 className="
                   absolute
-                  bottom-4
-                  left-4
-                  right-4
+                  bottom-5
+                  left-5
+                  right-5
                   z-10
                   rounded-2xl
                   border
                   border-white/10
                   bg-black/30
-                  p-4
+                  p-5
                   text-white
                   backdrop-blur-md
-                  sm:bottom-5
-                  sm:left-5
-                  sm:right-5
-                  sm:p-5
                 "
               >
 
-
-                <h3
-                  className="
-                    mb-3
-                    text-2xl
-                    font-extrabold
-                    tracking-tight
-                    sm:text-3xl
-                  "
-                >
+                <h3 className="mb-3 text-3xl font-extrabold tracking-tight">
                   {project.title}
                 </h3>
 
@@ -163,7 +150,7 @@ export default function Projects() {
 
                 <p
                   className="
-                    mb-4
+                    mb-5
                     line-clamp-3
                     text-sm
                     leading-relaxed
@@ -174,14 +161,7 @@ export default function Projects() {
                 </p>
 
 
-                <div
-                  className="
-                    mb-4
-                    flex
-                    flex-wrap
-                    gap-2
-                  "
-                >
+                <div className="mb-5 flex flex-wrap gap-2">
 
                   {project.stack.map((tech) => (
 
@@ -207,15 +187,7 @@ export default function Projects() {
                 </div>
 
 
-
-                <div
-                  className="
-                    flex
-                    flex-col
-                    gap-3
-                    sm:flex-row
-                  "
-                >
+                <div className="flex flex-wrap gap-3">
 
                   <button
                     onClick={(e) => {
@@ -223,9 +195,6 @@ export default function Projects() {
                       setSelectedProject(project)
                     }}
                     className="
-                      inline-flex
-                      items-center
-                      justify-center
                       rounded-full
                       bg-primary
                       px-5
@@ -233,7 +202,7 @@ export default function Projects() {
                       text-sm
                       font-semibold
                       text-foreground
-                      transition
+                      transition-all
                       hover:scale-105
                       hover:bg-accent
                     "
@@ -248,9 +217,6 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
                     className="
-                      inline-flex
-                      items-center
-                      justify-center
                       rounded-full
                       border
                       border-white/30
@@ -260,7 +226,6 @@ export default function Projects() {
                       text-sm
                       font-medium
                       text-white
-                      backdrop-blur-sm
                       transition
                       hover:bg-white/20
                     "
@@ -270,9 +235,7 @@ export default function Projects() {
 
                 </div>
 
-
               </div>
-
 
             </div>
 
@@ -281,11 +244,18 @@ export default function Projects() {
         </div>
 
 
+
         {selectedProject && (
-          <ProjectModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
+
+          <Suspense fallback={null}>
+
+            <ProjectModal
+              project={selectedProject}
+              onClose={() => setSelectedProject(null)}
+            />
+
+          </Suspense>
+
         )}
 
 

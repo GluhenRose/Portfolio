@@ -24,19 +24,6 @@
   --color-secondary: #1A1A1D;
   --color-muted: #B8B5B0;
   --color-warm: #E8DCCB;
-
-
-  --animate-slide: slide 4s linear infinite;
-
-  @keyframes slide {
-    0% {
-      transform: translateX(-150%);
-    }
-
-    100% {
-      transform: translateX(500%);
-    }
-  }
 }
 
 

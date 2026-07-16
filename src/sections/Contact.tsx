@@ -5,9 +5,10 @@ export default function Contact() {
     <section
       id="contact"
       className="
-        py-24
         bg-background
+        py-16
         text-foreground
+        sm:py-24
       "
     >
 
@@ -21,22 +22,25 @@ export default function Contact() {
             border
             border-white/10
             bg-secondary/40
-            p-8
+            p-5
             backdrop-blur-md
             shadow-xl
+            sm:p-8
           "
         >
 
           <div
             className="
               absolute
-              -right-20
-              -top-20
-              h-64
-              w-64
+              -right-24
+              -top-24
+              h-56
+              w-56
               rounded-full
               bg-accent/20
               blur-3xl
+              sm:h-64
+              sm:w-64
             "
           />
 
@@ -50,9 +54,10 @@ export default function Contact() {
 
             <h2
               className="
-                text-4xl
+                text-3xl
                 font-bold
                 text-warm
+                sm:text-4xl
               "
             >
               Contact
@@ -61,10 +66,12 @@ export default function Contact() {
 
             <p
               className="
-                mt-6
-                text-lg
+                mt-5
+                text-base
                 leading-relaxed
                 text-muted
+                sm:mt-6
+                sm:text-lg
               "
             >
               Vous souhaitez échanger autour d’un projet, d’une opportunité
@@ -76,11 +83,13 @@ export default function Contact() {
 
             <div
               className="
-                mt-8
+                mt-7
                 flex
                 flex-col
-                gap-4
+                gap-3
+                sm:mt-8
                 sm:flex-row
+                sm:gap-4
               "
             >
 
@@ -96,7 +105,9 @@ export default function Contact() {
                   px-6
                   py-3
                   font-medium
-                  transition
+                  transition-all
+                  duration-300
+                  hover:scale-105
                   hover:bg-accent
                 "
               >
@@ -121,7 +132,9 @@ export default function Contact() {
                   px-6
                   py-3
                   text-muted
-                  transition
+                  transition-all
+                  duration-300
+                  hover:scale-105
                   hover:bg-white/10
                   hover:text-foreground
                 "
@@ -135,22 +148,24 @@ export default function Contact() {
 
             <div
               className="
-                mt-10
+                mt-8
                 h-px
                 w-full
                 bg-gradient-to-r
                 from-transparent
                 via-primary
                 to-transparent
+                sm:mt-10
               "
             />
 
 
             <p
               className="
-                mt-6
+                mt-5
                 text-sm
                 text-muted
+                sm:mt-6
               "
             >
               Basée en France · Disponible pour des projets Front-End

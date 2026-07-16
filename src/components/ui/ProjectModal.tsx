@@ -152,6 +152,8 @@ export default function ProjectModal({
             <img
               src={project.gallery[currentImage]}
               alt={`Capture ${currentImage + 1} du projet ${project.title}`}
+              loading="lazy"
+              decoding="async"
               onClick={nextImage}
               className="
                 max-h-full
