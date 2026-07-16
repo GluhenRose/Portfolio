@@ -5,60 +5,185 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-[85vh] flex items-center bg-background"
+      className="
+        relative
+        min-h-[90vh]
+        flex
+        items-center
+        overflow-hidden
+        bg-background
+      "
     >
+
+      {/* Glow background */}
+      <div
+        className="
+          absolute
+          top-1/4
+          left-1/3
+          h-96
+          w-96
+          rounded-full
+          bg-accent/20
+          blur-3xl
+        "
+      />
+
+
       <Container>
-        <div className="flex items-center justify-between gap-10">
 
-          <div className="max-w-xl">
+        <div
+          className="
+            relative
+            flex
+            flex-col
+            items-center
+            justify-between
+            gap-16
+            lg:flex-row
+          "
+        >
 
-            <h1 className="text-6xl font-bold tracking-tight text-foreground">
+
+          {/* Texte */}
+          <div
+            className="
+              max-w-2xl
+            "
+          >
+
+            <span
+              className="
+                inline-flex
+                rounded-full
+                border
+                border-primary/30
+                bg-primary/10
+                px-4
+                py-1
+                text-sm
+                text-warm
+                backdrop-blur-sm
+              "
+            >
+              Disponible pour de nouveaux projets ✦
+            </span>
+
+
+            <h1
+              className="
+                mt-6
+                text-6xl
+                font-extrabold
+                tracking-tight
+                text-foreground
+                lg:text-7xl
+              "
+            >
               Sarah Jacques
             </h1>
 
-            <h2 className="text-3xl mt-4 text-accent">
+
+            <h2
+              className="
+                mt-4
+                bg-gradient-to-r
+                from-primary
+                to-accent
+                bg-clip-text
+                text-4xl
+                font-bold
+                text-transparent
+              "
+            >
               Développeuse Front-End
             </h2>
 
-            <p className="mt-6 text-lg text-muted leading-relaxed">
-              Créer, imaginer, donner vie à des interfaces modernes,
-              accessibles et élégantes.
+
+            <p
+              className="
+                mt-6
+                max-w-xl
+                text-lg
+                leading-relaxed
+                text-muted
+              "
+            >
+              Je crée des interfaces modernes, accessibles et élégantes
+              avec React, TypeScript et les technologies du web actuel.
             </p>
 
 
-            <div className="mt-8 flex gap-4">
+            <div
+              className="
+                mt-8
+                flex
+                flex-wrap
+                gap-4
+              "
+            >
 
               <a href="#projects">
-                <Button className="bg-primary hover:bg-accent">
-                  Découvrir mes projets
+                <Button
+                  className="
+                    rounded-full
+                    bg-primary
+                    px-6
+                    py-3
+                    text-base
+                    font-semibold
+                    hover:bg-accent
+                  "
+                >
+                  Découvrir mes projets →
                 </Button>
               </a>
 
 
               <a href="#contact">
+
                 <Button
                   variant="outline"
-                  className="border-primary text-foreground"
+                  className="
+                    rounded-full
+                    border-primary/50
+                    px-6
+                    py-3
+                    text-base
+                    text-foreground
+                    hover:bg-primary/10
+                  "
                 >
                   Me contacter
                 </Button>
+
               </a>
 
             </div>
+
 
           </div>
 
 
 
-          <div className="hidden lg:flex w-1/3 justify-center relative">
+          {/* Carte compétences */}
+          <div
+            className="
+              relative
+              hidden
+              lg:flex
+              items-center
+              justify-center
+            "
+          >
 
             <div
               className="
                 absolute
-                w-72
-                h-72
-                bg-accent/20
+                h-80
+                w-80
                 rounded-full
+                bg-primary/20
                 blur-3xl
               "
             />
@@ -67,34 +192,74 @@ export default function Hero() {
             <div
               className="
                 relative
-                w-72
-                rounded-2xl
+                w-80
+                rounded-3xl
                 border
-                border-primary/40
-                bg-secondary/60
-                p-6
-                shadow-xl
+                border-white/10
+                bg-secondary/40
+                p-8
+                backdrop-blur-xl
+                shadow-2xl
               "
             >
 
-              <p className="text-accent text-sm mb-4">
-                Front-End Developer
+              <p
+                className="
+                  text-sm
+                  uppercase
+                  tracking-widest
+                  text-warm
+                "
+              >
+                Stack principale
               </p>
 
 
-              <h3 className="text-2xl font-semibold text-foreground mb-6">
+              <h3
+                className="
+                  mt-3
+                  text-3xl
+                  font-bold
+                  text-foreground
+                "
+              >
                 Creative UI
               </h3>
 
 
-              <div className="space-y-4 text-muted">
+              <div
+                className="
+                  mt-8
+                  space-y-4
+                "
+              >
 
-                <div className="space-y-2">
-                  <p>⚛ React</p>
-                  <p>◈ TypeScript</p>
-                  <p>✦ Tailwind CSS</p>
-                  <p>◌ UI Design</p>
-                </div>
+                {[
+                  "⚛ React",
+                  "TS TypeScript",
+                  "✦ Tailwind CSS",
+                  "◈ UI Design",
+                ].map((skill) => (
+
+                  <div
+                    key={skill}
+                    className="
+                      rounded-xl
+                      border
+                      border-white/10
+                      bg-white/5
+                      px-4
+                      py-3
+                      text-muted
+                      backdrop-blur-sm
+                      transition
+                      hover:bg-white/10
+                    "
+                  >
+                    {skill}
+                  </div>
+
+                ))}
 
               </div>
 
@@ -102,8 +267,11 @@ export default function Hero() {
 
           </div>
 
+
         </div>
+
       </Container>
+
     </section>
   )
 }
