@@ -1,9 +1,17 @@
 import Container from "../components/ui/Container"
+import ShineBorder from "../components/ui/magicui/shine-border"
+import {
+  Code2,
+  Palette,
+  Wrench,
+  Accessibility,
+} from "lucide-react"
+
 
 const skills = [
   {
     title: "Front-End",
-    icon: "⚛",
+    icon: Code2,
     description: "Création d'interfaces modernes et interactives.",
     technologies: [
       "React",
@@ -13,7 +21,7 @@ const skills = [
   },
   {
     title: "Styling",
-    icon: "✦",
+    icon: Palette,
     description: "Design d'interfaces responsives et élégantes.",
     technologies: [
       "Tailwind CSS",
@@ -23,7 +31,7 @@ const skills = [
   },
   {
     title: "Outils",
-    icon: "◈",
+    icon: Wrench,
     description: "Organisation et gestion de projets web.",
     technologies: [
       "Git",
@@ -34,7 +42,7 @@ const skills = [
   },
   {
     title: "UX & Qualité",
-    icon: "◎",
+    icon: Accessibility,
     description: "Création d'expériences accessibles et optimisées.",
     technologies: [
       "Responsive",
@@ -59,7 +67,6 @@ export default function Skills() {
     >
 
       <Container>
-
 
         <div className="mb-10 sm:mb-12">
 
@@ -104,118 +111,149 @@ export default function Skills() {
           "
         >
 
-          {skills.map((skill) => (
+          {skills.map((skill) => {
 
-            <div
-              key={skill.title}
-              className="
-                group
-                rounded-3xl
-                border
-                border-white/10
-                bg-secondary/40
-                p-5
-                backdrop-blur-md
-                transition-all
-                duration-300
-                sm:p-6
-                md:hover:-translate-y-2
-                hover:border-primary/50
-                hover:shadow-xl
-              "
-            >
+            const Icon = skill.icon
 
-
-              <div
+            return (
+              <ShineBorder
+                key={skill.title}
                 className="
-                  mb-4
-                  flex
-                  items-center
-                  gap-4
+                  relative
+                  overflow-hidden
+                  rounded-3xl
+                  border
+                  border-white/10
+                  bg-secondary/40
+                  backdrop-blur-md
                 "
               >
 
                 <div
                   className="
-                    flex
-                    h-12
-                    w-12
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-2xl
-                    bg-primary/20
-                    text-xl
+                    pointer-events-none
+                    absolute
+                    -right-16
+                    -top-16
+                    h-56
+                    w-56
+                    rounded-full
+                    bg-gradient-to-br
+                    from-primary/50
+                    via-accent/30
+                    to-transparent
+                    opacity-80
+                    blur-3xl
+                    transition-all
+                    duration-500
+                    group-hover:scale-125
+                    group-hover:opacity-100
+                  "
+                />
+
+
+                <div
+                  className="
+                    relative
+                    z-10
+                    p-5
+                    sm:p-6
                   "
                 >
-                  {skill.icon}
+
+                  <div
+                    className="
+                      mb-4
+                      flex
+                      items-center
+                      gap-4
+                    "
+                  >
+
+                    <div
+                      className="
+                        flex
+                        h-12
+                        w-12
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded-2xl
+                        bg-primary/20
+                        text-primary
+                      "
+                    >
+                      <Icon size={24} />
+                    </div>
+
+
+                    <h3
+                      className="
+                        text-xl
+                        font-bold
+                        sm:text-2xl
+                      "
+                    >
+                      {skill.title}
+                    </h3>
+
+                  </div>
+
+
+
+                  <p
+                    className="
+                      mb-5
+                      text-sm
+                      text-muted
+                    "
+                  >
+                    {skill.description}
+                  </p>
+
+
+
+                  <div
+                    className="
+                      flex
+                      flex-wrap
+                      gap-2
+                    "
+                  >
+
+                    {skill.technologies.map((technology) => (
+
+                      <span
+                        key={technology}
+                        className="
+                          rounded-full
+                          border
+                          border-white/10
+                          bg-white/5
+                          px-3
+                          py-1
+                          text-xs
+                          text-white/90
+                          backdrop-blur-sm
+                          sm:text-sm
+                        "
+                      >
+                        {technology}
+                      </span>
+
+                    ))}
+
+                  </div>
+
+
                 </div>
 
 
-                <h3
-                  className="
-                    text-xl
-                    font-bold
-                    sm:text-2xl
-                  "
-                >
-                  {skill.title}
-                </h3>
+              </ShineBorder>
 
-              </div>
+            )
 
-
-
-              <p
-                className="
-                  mb-5
-                  text-sm
-                  text-muted
-                "
-              >
-                {skill.description}
-              </p>
-
-
-
-              <div
-                className="
-                  flex
-                  flex-wrap
-                  gap-2
-                "
-              >
-
-                {skill.technologies.map((technology) => (
-
-                  <span
-                    key={technology}
-                    className="
-                      rounded-full
-                      border
-                      border-white/10
-                      bg-white/5
-                      px-3
-                      py-1
-                      text-xs
-                      text-white/90
-                      backdrop-blur-sm
-                      transition
-                      hover:bg-primary/20
-                      sm:text-sm
-                    "
-                  >
-                    {technology}
-                  </span>
-
-                ))}
-
-              </div>
-
-
-            </div>
-
-          ))}
+          })}
 
         </div>
 
